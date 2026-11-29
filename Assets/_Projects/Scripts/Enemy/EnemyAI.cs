@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-// Mimics Ready or Not style suspect mechanics.
+// Trying to mimic Ready or Not style suspect mechanics.
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(Health))]
 public class EnemyAI : MonoBehaviour
@@ -108,8 +108,8 @@ public class EnemyAI : MonoBehaviour
         UpdateDebugColor();
     }
 
-    // ---------- States ----------
 
+    // ---------- States ----------
     private void UpdateIdle() {
         if (CanSeePlayer()) {
             _lastKnownPosition = _player.position;
@@ -212,7 +212,8 @@ public class EnemyAI : MonoBehaviour
         UpdateDebugColor();
     }
 
-    // Morale
+
+    // ---------- Moral System ----------
     private void ApplyMoraleHit(float amount) {
         if (State == EnemyState.Dead || State == EnemyState.Surrender)
             return;
@@ -255,10 +256,10 @@ public class EnemyAI : MonoBehaviour
         _wasBlinded = blinded;
     }
 
-    // Player interaction
 
-    // Called by PlayerCommand when the player commands this enemy
-    public void OnCommanded() {
+    // ---------- Player interaction ----------
+    public void OnCommanded() { // Called by PlayerCommand when the player commands this enemy
+
         if (State == EnemyState.Dead || _player == null)
             return;
 
@@ -280,8 +281,7 @@ public class EnemyAI : MonoBehaviour
     }
 
 
-    // Senses and shooting
-
+    // ---------- Senses and combat ----------
     private bool CanSeePlayer() {
         if (_blindable != null && _blindable.IsBlinded)
             return false;

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Global Enums
+// ---------- Global Enums ----------
 /// <summary>Holds the current gun state (Shooting/Aiming/SwitchingWeapoon)</summary>
 public enum  GunState {
     Idle, Shooting, Reloading, ChangingFireMode, Inspecting, SwitchingWeapon, Aiming
@@ -45,8 +45,7 @@ public enum BreachMethod {
 }
 
 
-
-// Global Interfaces
+// ---------- Global Interfaces ----------
 /// <summary>If object has this interface then the object can take damage")]</summary>
 public interface IDamageable {
     /// <summary>Apply damage to a target containing this interface</summary>
@@ -78,7 +77,8 @@ public interface IBreachable {
     void ApplyBreach(in BreachInfo info);
 }
 
-// Global Structs
+
+// ---------- Global Structs ----------
 public struct CharacterState {
     /// <summary>Holds if the Character on the ground this frame (For Gravity)</summary>
     public bool Grounded;

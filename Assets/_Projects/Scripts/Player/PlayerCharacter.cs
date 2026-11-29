@@ -1,6 +1,5 @@
 using KinematicCharacterController;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class PlayerCharacter : MonoBehaviour, ICharacterController
 {

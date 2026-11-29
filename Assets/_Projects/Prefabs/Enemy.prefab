@@ -340,7 +340,7 @@ MonoBehaviour:
   _sightMask:
     serializedVersion: 2
     m_Bits: 840
-  _shotSound: {fileID: 0}
+  _shotSound: {fileID: 8300000, guid: 8320d5e13f8b26e4b93950dc4034e165, type: 3}
   _debugRenderer: {fileID: 0}
   _sightRange: 25
   _fieldOfView: 120
