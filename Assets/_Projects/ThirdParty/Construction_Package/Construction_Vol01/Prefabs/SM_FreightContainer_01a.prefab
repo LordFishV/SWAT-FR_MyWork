@@ -11,12 +11,13 @@ GameObject:
   - component: {fileID: 1063946711266055434}
   - component: {fileID: 3761504358151813093}
   - component: {fileID: 870992337767318875}
+  - component: {fileID: 5677999430514171534}
   m_Layer: 0
   m_Name: SM_FreightContainer_01a_SM_FreightContainer_01_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1063946711266055434
 Transform:
@@ -87,45 +88,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &6084737032393507585
-GameObject:
+--- !u!65 &5677999430514171534
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6743654916510998514}
-  - component: {fileID: 7637673513574623904}
-  m_Layer: 0
-  m_Name: UCX_SM_FreightContainer_01a_SM_FreightContainer_01_LOD0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6743654916510998514
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6084737032393507585}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7959213925784554822}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!64 &7637673513574623904
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6084737032393507585}
+  m_GameObject: {fileID: 5900247296953589572}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -137,10 +106,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 8572360399185255966, guid: b6c12700fc6e93942af9c456c5f2ff97, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 6.2389746, y: 2.6124246, z: 2.4556777}
+  m_Center: {x: 0.18658245, y: 1.305919, z: -0.008692503}
 --- !u!1 &7295583223651457020
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,7 +123,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &7959213925784554822
 Transform:
@@ -171,6 +139,5 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1063946711266055434}
-  - {fileID: 6743654916510998514}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

@@ -1,7 +1,7 @@
+using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 
-// Trying to mimic Ready or Not style suspect mechanics.
 [RequireComponent(typeof(NavMeshAgent))]
 [RequireComponent(typeof(Health))]
 public class EnemyAI : MonoBehaviour
@@ -9,17 +9,15 @@ public class EnemyAI : MonoBehaviour
     [Header("References")]
     [Tooltip("Empty object at head height, facing forward. Falls back to this object.")]
     [SerializeField] private Transform _eyes;
-    [Tooltip("Layers that block sight and bullets: the Floors, Walls and the Player.")]
+    [Tooltip("Layers that block sight and bullets: the world and the Player.")]
     [SerializeField] private LayerMask _sightMask = ~0;
     [SerializeField] private AudioClip _shotSound;
-    [Tooltip("Optional. Changes colour by state so you can see what the AI is doing.")]
-    [SerializeField] private Renderer _debugRenderer;
 
     [Header("Senses")]
     [SerializeField] private float _sightRange = 25f;
     [SerializeField] private float _fieldOfView = 120f;
     [Tooltip("Seconds without seeing the player before giving up the search.")]
-    [SerializeField] private float _searchTime = 8f;
+    [SerializeField] private float _loseInterestTime = 8f;
 
     [Header("Combat")]
     [SerializeField] private float _attackRange = 15f;
@@ -32,9 +30,8 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float _runSpeed = 5.5f;
 
     [Header("Morale (0 = broken, 100 = fearless)")]
-    [Tooltip("Each suspect starts with a random morale in this range. (Default: 60, 100)")]
+    [Tooltip("Each suspect starts with a random morale in this range.")]
     [SerializeField] private Vector2 _startMoraleRange = new Vector2(60f, 100f);
-    [Tooltip("The minimum moral where the enemy will flee")]
     [SerializeField] private float _fleeBelow = 50f;
     [SerializeField] private float _surrenderBelow = 30f;
     [SerializeField] private float _damageMoraleHit = 15f;
@@ -58,6 +55,7 @@ public class EnemyAI : MonoBehaviour
     private float _lostSightTimer;
     private Vector3 _lastKnownPosition;
     private bool _wasBlinded;
+    private float _lastHealth;
 
     private void Awake() {
         _agent = GetComponent<NavMeshAgent>();
@@ -77,23 +75,28 @@ public class EnemyAI : MonoBehaviour
         else
             Debug.LogWarning("SuspectAI: no Player found in the scene.", this);
 
+        _lastHealth = _health.Current;
         Enter(EnemyState.Idle);
     }
 
-    private void OnEnable() {
-        _health.Damaged += OnDamaged;
-        _health.Died += OnDied;
-    }
-
-    private void OnDisable() {
-        _health.Damaged -= OnDamaged;
-        _health.Died -= OnDied;
-    }
-
     private void Update() {
-        if (Arrested || _player == null)
+        if (State == EnemyState.Dead || _player == null)
             return;
-        //State == EnemyState.Dead || 
+
+        // Health is read each frame instead of using events
+        if (_health.IsDead) {
+            Enter(EnemyState.Dead);
+            return;
+        }
+
+        float healthLost = _lastHealth - _health.Current;
+        _lastHealth = _health.Current;
+
+        if (healthLost > 0f)
+            OnDamaged(healthLost);
+
+        if (Arrested)
+            return;
 
         CheckForFlash();
 
@@ -101,15 +104,12 @@ public class EnemyAI : MonoBehaviour
             case EnemyState.Idle: UpdateIdle(); break;
             case EnemyState.Attack: UpdateAttack(); break;
             case EnemyState.Flee: UpdateFlee(); break;
-            case EnemyState.Dead: Destroy(gameObject); break;
                 // Surrender: stands still with nothing to do
         }
-
-        UpdateDebugColor();
     }
 
-
     // ---------- States ----------
+
     private void UpdateIdle() {
         if (CanSeePlayer()) {
             _lastKnownPosition = _player.position;
@@ -118,7 +118,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     private void UpdateAttack() {
-        // When blinded, stands still and prevent shooting
+        // Blinded: stands still and can't shoot
         if (_blindable != null && _blindable.IsBlinded) {
             _agent.isStopped = true;
             return;
@@ -132,21 +132,21 @@ public class EnemyAI : MonoBehaviour
             _lostSightTimer = 0f;
         } else {
             _lostSightTimer += Time.deltaTime;
-            if (_lostSightTimer > _searchTime) {
+            if (_lostSightTimer > _loseInterestTime) {
                 Enter(EnemyState.Idle);
                 return;
             }
         }
 
         if (canSee && distance <= _attackRange) {
-            // Can shoot, then stop, face the player and shoot
+            // Clear shot in range: stop, face the player and shoot
             _agent.isStopped = true;
             FaceTowards(_player.position);
 
             if (Time.time >= _nextShotTime)
                 Shoot();
         } else {
-            // Move to player or last seen location
+            // Close the gap, or head to where the player was last seen
             _agent.isStopped = false;
 
             if (Time.time >= _nextRepathTime) {
@@ -155,9 +155,9 @@ public class EnemyAI : MonoBehaviour
             }
         }
     }
-    /// <summary>Run away from the the player if possable, if not surrender</summary>
+
     private void UpdateFlee() {
-        // If the player is close, give up
+        // Cornered: the player is right here, so give up
         if (Vector3.Distance(transform.position, _player.position) < _corneredDistance) {
             Enter(EnemyState.Surrender);
             return;
@@ -176,12 +176,11 @@ public class EnemyAI : MonoBehaviour
             Enter(EnemyState.Surrender);   // nowhere left to run
     }
 
-    /// <summary>Enter State new EnemyState</summary>
-    /// <param name="newState">Enemy State enum</param>
     private void Enter(EnemyState newState) {
         State = newState;
 
-        switch (newState) {
+        switch (newState)
+        {
             case EnemyState.Idle:
                 _agent.isStopped = true;
                 break;
@@ -206,14 +205,13 @@ public class EnemyAI : MonoBehaviour
             case EnemyState.Dead:
                 _agent.isStopped = true;
                 _agent.enabled = false;
+                Destroy(gameObject);
                 break;
         }
-
-        UpdateDebugColor();
     }
 
+    // ---------- Morale ----------
 
-    // ---------- Moral System ----------
     private void ApplyMoraleHit(float amount) {
         if (State == EnemyState.Dead || State == EnemyState.Surrender)
             return;
@@ -230,17 +228,13 @@ public class EnemyAI : MonoBehaviour
         if (State == EnemyState.Dead || _player == null)
             return;
 
-        // Being shot makes an unaware enemy aware of the player
+        // Being shot makes an unaware suspect aware of the player
         if (State == EnemyState.Idle) {
             _lastKnownPosition = _player.position;
             Enter(EnemyState.Attack);
         }
 
         ApplyMoraleHit(_damageMoraleHit);
-    }
-
-    private void OnDied() {
-        Enter(EnemyState.Dead);
     }
 
     // Flashbangs: the Blindable component flags when a flash lands
@@ -256,10 +250,10 @@ public class EnemyAI : MonoBehaviour
         _wasBlinded = blinded;
     }
 
-
     // ---------- Player interaction ----------
-    public void OnCommanded() { // Called by PlayerCommand when the player commands this enemy
 
+    // Called by PoliceCommand when the player shouts at this suspect
+    public void OnCommanded() {
         if (State == EnemyState.Dead || _player == null)
             return;
 
@@ -276,12 +270,11 @@ public class EnemyAI : MonoBehaviour
             return;
 
         Arrested = true;
-        UpdateDebugColor();
         Debug.Log($"{name} arrested.");
     }
 
+    // ---------- Senses and shooting ----------
 
-    // ---------- Senses and combat ----------
     private bool CanSeePlayer() {
         if (_blindable != null && _blindable.IsBlinded)
             return false;
@@ -295,9 +288,13 @@ public class EnemyAI : MonoBehaviour
             return false;
 
         // Nothing solid in the way, and what we hit is the player
-        return Physics.Raycast(_eyes.position, toPlayer.normalized, out RaycastHit hit,
-                   _sightRange, _sightMask, QueryTriggerInteraction.Ignore)
-               && hit.transform.IsChildOf(_player);
+        bool hitSomething = Physics.Raycast(_eyes.position, toPlayer.normalized, out RaycastHit hit,
+            _sightRange, _sightMask, QueryTriggerInteraction.Ignore);
+
+        if (hitSomething)
+            Debug.DrawLine(_eyes.position, hit.point, Color.cyan);
+
+        return hitSomething && hit.transform.IsChildOf(_player);
     }
 
     private void Shoot() {
@@ -310,14 +307,14 @@ public class EnemyAI : MonoBehaviour
         Vector3 aimPoint = _player.position + Vector3.up * 1.2f;
         Vector3 direction = (aimPoint - origin).normalized;
 
-        // randomise shot cone
+        // A less accurate suspect gets a bigger random cone
         float spread = Mathf.Lerp(8f, 1f, _accuracy);
         Vector2 offset = Random.insideUnitCircle * Mathf.Tan(spread * Mathf.Deg2Rad);
         direction = (Quaternion.LookRotation(direction) * new Vector3(offset.x, offset.y, 1f)).normalized;
 
         if (Physics.Raycast(origin, direction, out RaycastHit hit, _attackRange * 2f,
                 _sightMask, QueryTriggerInteraction.Ignore)) {
-            // So Enemies don't shoot each other
+            // Suspects don't shoot each other
             IDamageable victim = hit.collider.GetComponentInParent<IDamageable>();
             if (victim != null && hit.collider.GetComponentInParent<EnemyAI>() == null)
                 victim.ApplyDamage(_damage);
@@ -337,20 +334,5 @@ public class EnemyAI : MonoBehaviour
             return;
 
         transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(flat), 8f * Time.deltaTime);
-    }
-
-    private void UpdateDebugColor() {
-        if (_debugRenderer == null)
-            return;
-
-        Color color = Arrested ? Color.blue : State switch {
-            EnemyState.Attack => Color.red,
-            EnemyState.Flee => Color.yellow,
-            EnemyState.Surrender => Color.green,
-            EnemyState.Dead => Color.black,
-            _ => Color.white
-        };
-
-        _debugRenderer.material.color = color;
     }
 }

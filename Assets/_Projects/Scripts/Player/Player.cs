@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Health))]
 public class Player : MonoBehaviour
 {
     [Header("References")]
@@ -8,10 +9,12 @@ public class Player : MonoBehaviour
     [SerializeField] private PlayerCamera playerCamera;
     [SerializeField] private CameraSpring cameraSpring;
     [SerializeField] private CameraLean cameraLean;
+    [SerializeField] private Health health;
 
     [Header("Weapons")]
     [SerializeField] private WeaponManager weapons;
     [SerializeField] private HUDController hud;
+    [SerializeField] private PlayerCommand playerCommand;
     [SerializeField] private Blindable blindable;   // on the Player, flashbangs blind this
     [SerializeField] private Camera viewCamera;     // the Main Camera, for aim zoom
     [SerializeField] private float hipFov = 80f;
@@ -44,6 +47,10 @@ public class Player : MonoBehaviour
     private void OnDestroy() => _inputActions.Dispose();
 
     void Update() {
+
+        if (health != null && health.IsDead)
+            return;   // if dead, ignore all input
+
         PlayerInputActions.GameplayActions input = _inputActions.Gameplay;
         float deltaTime = Time.deltaTime;
 
@@ -57,7 +64,6 @@ public class Player : MonoBehaviour
             Interact = input.Interact.WasPressedThisFrame(),
             Run = ReadButton(input.Run),
             Crouch = ReadButton(input.Crouch),
-            Command = ReadButton(input.Command),
 
             FirePressed = input.Fire.WasPressedThisFrame(),
             FireHeld = input.Fire.IsPressed(),
@@ -93,6 +99,10 @@ public class Player : MonoBehaviour
 
         weapons.UpdateWeapons(playerInput, playerCamera.transform);
         UpdateHud(playerInput);
+
+        // Police command or arrest surrendered enemy
+        if (playerCommand != null && input.Command.WasPressedThisFrame())
+            playerCommand.Command(playerCamera.transform);
 
         // Zoom follows how far the current gun is aimed
         UpdateFov(deltaTime);

@@ -1,0 +1,83 @@
+
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="GameMenus.uss" />
+
+    <ui:VisualElement name="menu-root" class="menu-root">
+
+        <!-- START MENU -->
+        <ui:VisualElement name="start-menu" class="menu-screen">
+
+            <ui:VisualElement class="menu-content">
+
+                <ui:Label text="SWAT-First Responce" class="game-title" />
+                <ui:Label text="" class="game-subtitle" />
+
+                <ui:VisualElement class="menu-buttons">
+
+                    <ui:Button name="new-game-button" text="NEW GAME" class="menu-button primary-button" />
+                    <ui:Button name="continue-button" text="CONTINUE" class="menu-button" />
+                    <ui:Button name="settings-button" text="SETTINGS" class="menu-button" />
+                    <ui:Button name="credits-button" text="CREDITS" class="menu-button" />
+                    <ui:Button name="quit-button" text="QUIT GAME" class="menu-button" />
+
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+
+        <!-- PAUSE MENU -->
+        <ui:VisualElement name="pause-menu" class="menu-screen hidden">
+
+            <ui:VisualElement class="menu-content">
+
+                <ui:Label text="MISSION PAUSED" class="game-title" />
+                <ui:Label text="OPERATION IN PROGRESS" class="game-subtitle" />
+
+                <ui:VisualElement class="menu-buttons">
+
+                    <ui:Button name="resume-button" text="RESUME" class="menu-button primary-button" />
+                    <ui:Button name="restart-button" text="RESTART MISSION" class="menu-button" />
+                    <ui:Button name="pause-settings-button" text="SETTINGS" class="menu-button" />
+                    <ui:Button name="main-menu-button" text="RETURN TO MAIN MENU" class="menu-button" />
+                    <ui:Button name="pause-quit-button" text="QUIT GAME" class="menu-button" />
+
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+
+        <!-- END SCREEN -->
+        <ui:VisualElement name="end-menu" class="menu-screen hidden">
+
+            <ui:VisualElement class="menu-content">
+
+                <ui:Label name="mission-result" text="MISSION COMPLETED" class="game-title" />
+                <ui:Label text="MISSION DEBRIEF" class="game-subtitle" />
+
+                <ui:VisualElement class="results-panel">
+
+                    <ui:Label name="objectives-result" text="Objectives completed: 0 / 0" class="result-text" />
+                    <ui:Label name="arrests-result" text="Arrests: 0" class="result-text" />
+                    <ui:Label name="neutralisations-result" text="Hostiles neutralised: 0" class="result-text" />
+
+                </ui:VisualElement>
+
+                <ui:VisualElement class="menu-buttons">
+
+                    <ui:Button name="retry-button" text="RETRY MISSION" class="menu-button primary-button" />
+                    <ui:Button name="end-main-menu-button" text="RETURN TO MAIN MENU" class="menu-button" />
+                    <ui:Button name="end-quit-button" text="QUIT GAME" class="menu-button" />
+
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

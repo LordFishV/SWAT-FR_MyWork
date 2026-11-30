@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3736838093072187762, guid: 7cfabab680ad84d4b883050b454ba202, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3736838093072187762, guid: 7cfabab680ad84d4b883050b454ba202, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 033bfb3eec5473046956f0cb99187fea, type: 2}

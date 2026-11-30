@@ -1,0 +1,103 @@
+
+.menu-root {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 12, 14, 0.94);
+}
+
+.menu-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 100%;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    padding-left: 10%;
+}
+
+.hidden {
+    display: none;
+}
+
+.menu-content {
+    width: 420px;
+    align-items: stretch;
+}
+
+.game-title {
+    font-size: 42px;
+    color: rgb(235, 237, 232);
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.game-subtitle {
+    font-size: 13px;
+    color: rgb(145, 153, 143);
+    letter-spacing: 2px;
+    margin-bottom: 45px;
+}
+
+.menu-buttons {
+    width: 100%;
+    align-items: stretch;
+}
+
+.menu-button {
+    height: 52px;
+    margin-bottom: 8px;
+    padding-left: 18px;
+
+    background-color: rgba(40, 45, 43, 0.95);
+    border-width: 1px;
+    border-color: rgb(70, 77, 70);
+    border-radius: 0;
+
+    color: rgb(220, 224, 216);
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.menu-button:hover {
+    background-color: rgb(70, 80, 68);
+    border-color: rgb(140, 155, 125);
+    color: white;
+}
+
+.menu-button:active {
+    background-color: rgb(90, 105, 80);
+}
+
+.primary-button {
+    background-color: rgb(72, 91, 64);
+    border-color: rgb(112, 132, 96);
+    color: white;
+}
+
+.primary-button:hover {
+    background-color: rgb(92, 113, 78);
+}
+
+.results-panel {
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 25px;
+
+    background-color: rgba(30, 35, 32, 0.95);
+    border-left-width: 3px;
+    border-left-color: rgb(112, 132, 96);
+}
+
+.result-text {
+    font-size: 15px;
+    color: rgb(210, 215, 205);
+    margin-bottom: 12px;
+}

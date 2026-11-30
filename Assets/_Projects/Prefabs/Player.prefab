@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 3353391448721341647}
   - component: {fileID: 763990393845706686}
   - component: {fileID: 5156576817014616881}
+  - component: {fileID: 5322908753081356881}
   m_Layer: 6
   m_Name: Character
   m_TagString: Untagged
@@ -167,6 +168,26 @@ MonoBehaviour:
   _anchorRunHeight: 0.8
   _anchorCrouchHeight: 0.8
   _interactionDistance: 3
+--- !u!114 &5322908753081356881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881630946869253825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d01f62930de80e34bb8f726e3581eb25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _shoutRange: 15
+  _shoutAngle: 60
+  _arrestRange: 3
+  _cooldown: 1.5
+  _shoutSound: {fileID: 0}
+  _sightMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1577086677957306253
 GameObject:
   m_ObjectHideFlags: 0
@@ -604,8 +625,10 @@ MonoBehaviour:
   playerCamera: {fileID: 1652243782992455325}
   cameraSpring: {fileID: 2176851194216202914}
   cameraLean: {fileID: 8127559724677430297}
+  health: {fileID: 7989799290074492591}
   weapons: {fileID: 1045672383867003511}
   hud: {fileID: 5269008942824469305}
+  playerCommand: {fileID: 5322908753081356881}
   blindable: {fileID: 369559706102114675}
   viewCamera: {fileID: 3783916521640888241}
   hipFov: 80
@@ -622,7 +645,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e50c5cbb1a656e44da0f62d0d1a0eae4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Health: 100
+  _maxHealth: 100
 --- !u!114 &1045672383867003511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -639,6 +662,8 @@ MonoBehaviour:
   _primaryPrefab: {fileID: 5914523219233576281, guid: d379ec508ac1ba145adb300b07903ac6, type: 3}
   _secondaryPrefab: {fileID: 4525793792247437924, guid: d98a758d6f1462141a05aca3abefe492, type: 3}
   _gadgetPrefabs:
+  - {fileID: 3981085539355402137, guid: 38bc7a97aa087d24aa18285a2d8750bf, type: 3}
+  - {fileID: 3805123957561030260, guid: a41a5a73026bc7b45bfa37031c750ac3, type: 3}
   - {fileID: 3981085539355402137, guid: 38bc7a97aa087d24aa18285a2d8750bf, type: 3}
 --- !u!114 &369559706102114675
 MonoBehaviour:

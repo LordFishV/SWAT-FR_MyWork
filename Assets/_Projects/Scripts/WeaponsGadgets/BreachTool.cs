@@ -1,9 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// A hammer or a ram. Same script, different numbers:
-//   Hammer: force 34  (about 3 hits for a 100 health door), cooldown 0.9
-//   Ram:    force 100 (1 hit), cooldown 1.6
 public class BreachTool : Equippable
 {
     [SerializeField] private float _force = 34f;

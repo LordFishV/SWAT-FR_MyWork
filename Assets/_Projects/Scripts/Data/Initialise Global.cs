@@ -101,8 +101,6 @@ public struct PlayerInput {
     public ButtonState Run;
     /// <summary>Holds the Crouch type (Hold/Toggle)</summary>
     public ButtonState Crouch;
-    /// <summary>Holds the Command input from the Keyboard</summary>
-    public ButtonState Command;
     /// <summary>Holds the Aim input from the Mouse</summary>
     public bool Aim;
     /// <summary>Holds the Interact input from the keyboard</summary>
