@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 // The thrown projectile. Put it on a prefab with a Rigidbody and a collider.
