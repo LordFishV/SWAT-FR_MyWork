@@ -165,7 +165,7 @@ MonoBehaviour:
   startOpened: 0
   _health: 100
   _brokenPrefab: {fileID: 0}
-  _breakSound: {fileID: 0}
+  _breakSound: {fileID: 8300000, guid: bc65a3d636101884aacb0caa02ea933f, type: 3}
   rotationPoint: {fileID: 553511804143744541}
 --- !u!65 &7793918201646074452
 BoxCollider:
