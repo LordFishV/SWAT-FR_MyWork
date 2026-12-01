@@ -37,9 +37,7 @@ public class WeaponManager : MonoBehaviour
     }
 
     public void UpdateWeapons(PlayerInput input, Transform aim) {
-        if (Current == null)
-            return;
-
+        if (Current == null) return;
         Current.UpdateItem(input, aim);
     }
 
@@ -50,22 +48,24 @@ public class WeaponManager : MonoBehaviour
         Equip(_secondary);
     }
     public void SelectGadget() {
-        if (_gadgets.Count == 0 || _validIndex == -1) return;
+        if (_gadgets.Count == 0) return;
 
         int startIndex = Mathf.Max(0, _gadgetIndex);
         int validIndex = FindNextValidGadget(startIndex);
 
-        if (validIndex != -1) {
-            _gadgetIndex = _validIndex;
+        if (validIndex  != -1) {
+            _gadgetIndex = validIndex;
             Equip(_gadgets[_gadgetIndex]);
         }
+
     }
 
     /// <summary>Cycle to next valid gadget</summary>
     public void CycleGadget() {
+        if (_gadgets.Count == 0) return;
+
         int nextValidIndex = FindNextValidGadget(_gadgetIndex + 1);
-        if (nextValidIndex == -1)
-            return;
+        if (nextValidIndex == -1) return;
 
         _gadgetIndex = nextValidIndex;
         Equip(_gadgets[_gadgetIndex]);
@@ -75,22 +75,20 @@ public class WeaponManager : MonoBehaviour
     /// <param name="startIndex">The position to start at in the gadget list</param>
     /// <returns>returns a valid index if there is one, if not then -1</returns>
     private int FindNextValidGadget(int startIndex) {
-        // To find the the next possable slot a minimum of 4 steps is needed.
+        // To find the the next possable slot a maximum of gadgets.Count steps is needed.
         for (int i = 0; i < _gadgets.Count; i++) {
             int index = (startIndex + i) % _gadgets.Count;
             Equippable gadget = _gadgets[index];
 
             // Early exit. If the gadget is usable then the player can access it
-            if (gadget != null && gadget.Charges != 0)
-                return index;
+            if (gadget != null && gadget.Charges != 0) return index;
         }
         return -1; // if not set to -1 as there is no valid Index
     }
 
     // Every item is spawned once and hidden. Ammo and counts are kept when you switch.
     private Equippable Spawn(Equippable prefab) {
-        if (prefab == null)
-            return null;
+        if (prefab == null) return null;
 
         Equippable item = Instantiate(prefab, _holder);
         item.gameObject.SetActive(false);
@@ -98,11 +96,9 @@ public class WeaponManager : MonoBehaviour
     }
 
     private void Equip(Equippable item) {
-        if (item == null || item == Current)
-            return;
+        if (item == null || item == Current) return;
 
-        if (Current != null)
-            Current.gameObject.SetActive(false);
+        if (Current != null) Current.gameObject.SetActive(false);
 
         Current = item;
         Current.gameObject.SetActive(true);

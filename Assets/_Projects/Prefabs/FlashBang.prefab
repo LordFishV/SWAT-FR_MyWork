@@ -151,6 +151,10 @@ PrefabInstance:
       value: Flash Bang
       objectReference: {fileID: 0}
     - target: {fileID: 5611481972217737018, guid: 3591f16a9d51f3744b50656f39a54fdc, type: 3}
+      propertyPath: IsThrowable
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5611481972217737018, guid: 3591f16a9d51f3744b50656f39a54fdc, type: 3}
       propertyPath: _throwSpeed
       value: 12
       objectReference: {fileID: 0}
