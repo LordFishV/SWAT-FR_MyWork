@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     [Header("Weapons")]
     [SerializeField] private WeaponManager weapons;
     [SerializeField] private HUDController hud;
+    [SerializeField] private MenuController menu;
     [SerializeField] private PlayerCommand playerCommand;
     [SerializeField] private Blindable blindable;   // on the Player, flashbangs blind this
     [SerializeField] private Camera viewCamera;     // the Main Camera, for aim zoom
@@ -48,8 +49,10 @@ public class Player : MonoBehaviour
 
     void Update() {
 
-        if (health != null && health.IsDead)
+        if (health != null && health.IsDead) {
+            menu.FailMission(0,0,0,0);
             return;   // if dead, ignore all input
+        }
 
         PlayerInputActions.GameplayActions input = _inputActions.Gameplay;
         float deltaTime = Time.deltaTime;

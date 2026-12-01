@@ -19579,6 +19579,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7901611470868428047, guid: c8937732542f8ba4f91dc57fd4400e16, type: 3}
+      propertyPath: menu
+      value: 
+      objectReference: {fileID: 2143358466}
+    - target: {fileID: 7901611470868428047, guid: c8937732542f8ba4f91dc57fd4400e16, type: 3}
       propertyPath: health
       value: 
       objectReference: {fileID: 1613040639}
@@ -27619,6 +27623,17 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!114 &2143358466 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3905308144540408018, guid: 5f449f781f75f4a4b8123d6efb1644f8, type: 3}
+  m_PrefabInstance: {fileID: 6136484716342465063}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3433ddeb51766a4dbad2d9769bdc1a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!43 &2144032508
 Mesh:
   m_ObjectHideFlags: 0
